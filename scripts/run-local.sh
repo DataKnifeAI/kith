@@ -2,4 +2,4 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 docker compose up --build -d
-echo "Kith → http://127.0.0.1:8088/"
+echo "Nojutsu → http://127.0.0.1:8088/"

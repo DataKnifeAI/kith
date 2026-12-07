@@ -105,7 +105,7 @@
     const next = order[(order.indexOf(current) + 1) % order.length];
     document.documentElement.setAttribute("data-theme", next);
     try {
-      localStorage.setItem("kith-theme", next);
+      localStorage.setItem("nojutsu-theme", next);
     } catch (_) {
       /* ignore */
     }

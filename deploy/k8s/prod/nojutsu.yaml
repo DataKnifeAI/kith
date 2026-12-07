@@ -1,34 +1,34 @@
 apiVersion: v1
 kind: Namespace
 metadata:
-  name: kith
+  name: nojutsu
   labels:
-    app.kubernetes.io/name: kith
+    app.kubernetes.io/name: nojutsu
 ---
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: kith
-  namespace: kith
+  name: nojutsu
+  namespace: nojutsu
   labels:
-    app: kith
-    app.kubernetes.io/name: kith
+    app: nojutsu
+    app.kubernetes.io/name: nojutsu
 spec:
   replicas: 2
   selector:
     matchLabels:
-      app: kith
+      app: nojutsu
   template:
     metadata:
       labels:
-        app: kith
-        app.kubernetes.io/name: kith
+        app: nojutsu
+        app.kubernetes.io/name: nojutsu
     spec:
       imagePullSecrets:
         - name: harbor-registry-secret
       containers:
         - name: web
-          image: harbor.dataknife.net/library/kith:latest
+          image: harbor.dataknife.net/library/nojutsu:latest
           imagePullPolicy: Always
           ports:
             - name: http
@@ -72,13 +72,13 @@ spec:
 apiVersion: v1
 kind: Service
 metadata:
-  name: kith
-  namespace: kith
+  name: nojutsu
+  namespace: nojutsu
   labels:
-    app: kith
+    app: nojutsu
 spec:
   selector:
-    app: kith
+    app: nojutsu
   ports:
     - name: http
       port: 80
@@ -87,16 +87,17 @@ spec:
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  name: kith
-  namespace: kith
+  name: nojutsu
+  namespace: nojutsu
   labels:
-    app: kith
+    app: nojutsu
 spec:
   parentRefs:
     - name: traefik-gateway
       namespace: kube-system
       sectionName: websecure
   hostnames:
+    - nojutsu.dataknife.net
     - kith.dataknife.net
   rules:
     - matches:
@@ -104,5 +105,5 @@ spec:
             type: PathPrefix
             value: /
       backendRefs:
-        - name: kith
+        - name: nojutsu
           port: 80

@@ -1,4 +1,4 @@
-const CACHE = "kith-v2";
+const CACHE = "nojutsu-v5";
 const ASSETS = [
   "/",
   "/index.html",
@@ -7,8 +7,8 @@ const ASSETS = [
   "/catalog.json",
   "/members.json",
   "/manifest.webmanifest",
-  "/assets/icons/kith-favicon.svg",
-  "/assets/kith-hero.jpg",
+  "/assets/icons/nojutsu-favicon.svg",
+  "/assets/nojutsu-hero.jpg",
 ];
 
 self.addEventListener("install", (event) => {

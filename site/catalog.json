@@ -27,8 +27,8 @@
       "subtitle": "Things people are building — garage, lab, creative, or otherwise.",
       "items": [
         {
-          "id": "kith-itself",
-          "name": "Kith",
+          "id": "nojutsu-itself",
+          "name": "Nojutsu",
           "blurb": "This site — the household home center for projects, goals, and shared tools.",
           "status": "active",
           "owners": ["ops", "household"],
@@ -51,7 +51,7 @@
     {
       "id": "goals",
       "title": "Goals",
-      "subtitle": "Visible aims — not a chore app, just what we are steering toward.",
+      "subtitle": "Visible aims the household is steering toward.",
       "items": [
         {
           "id": "example-media-shelf",

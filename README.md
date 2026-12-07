@@ -1,10 +1,10 @@
-# Kith
+# Nojutsu
 
-![Kith — household hearth at dusk](docs/assets/kith-hero.jpg)
+![Nojutsu — anime household panel at dusk](docs/assets/nojutsu-hero.jpg)
 
-**Kith** is the main household site — personal projects, goals, tools, and shared boards for the family.
+**Nojutsu** is the main household site — personal projects, goals, tools, and shared boards for the family.
 
-[DockFire](https://github.com/DataKnifeAI/dockfire) is the sister site for services and health (homelab launcher, reachability, admin jump-ins). Kith stays people-first; DockFire stays ops-first.
+[DockFire](https://github.com/DataKnifeAI/dockfire) is the sister site for services and health (homelab launcher, reachability, admin jump-ins). Nojutsu stays people-first; DockFire stays ops-first.
 
 ## Goals
 
@@ -16,8 +16,8 @@
 
 ## Status
 
-Internal site: <https://kith.dataknife.net/>  
-GitHub: <https://github.com/DataKnifeAI/kith>
+Internal site: <https://nojutsu.dataknife.net/>  
+GitHub: <https://github.com/DataKnifeAI/nojutsu>
 
 - **Catalog** — `site/catalog.json` (projects, goals, tools)
 - **People** — `site/members.json` (who can own or share items)
@@ -51,16 +51,15 @@ No backend on the first cut — JSON is the source of truth.
 
 ```bash
 TAG=$(git rev-parse --short HEAD)
-docker build -t harbor.dataknife.net/library/kith:$TAG -t harbor.dataknife.net/library/kith:latest .
-docker push harbor.dataknife.net/library/kith:$TAG
-docker push harbor.dataknife.net/library/kith:latest
-kubectl apply -f deploy/k8s/prod/kith.yaml
-kubectl -n kith rollout restart deploy/kith
+docker build -t harbor.dataknife.net/library/nojutsu:$TAG -t harbor.dataknife.net/library/nojutsu:latest .
+docker push harbor.dataknife.net/library/nojutsu:$TAG
+docker push harbor.dataknife.net/library/nojutsu:latest
+kubectl apply -f deploy/k8s/prod/nojutsu.yaml
+kubectl -n nojutsu rollout restart deploy/nojutsu
 ```
 
-Copy `harbor-registry-secret` into the `kith` namespace before the first pull.
+Copy `harbor-registry-secret` into the `nojutsu` namespace before the first pull.
 
 ## License
-
 
 Apache License 2.0 · DataKnifeAI
