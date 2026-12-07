@@ -10,7 +10,7 @@
 
 - **Be the front door** — The household’s primary home center
 - **Know what people are making** — Projects with owners, status, and links
-- **Keep aims visible** — Goals the family can see and nudge
+- **Keep aims visible** — Goals with a finish date, checklist, and countdown
 - **Share the toolkit** — Family tools and how-tos without hunting chat history
 - **Hand off services** — Link out to DockFire when someone needs health or admin surfaces
 
@@ -48,7 +48,9 @@ Or: `docker compose up --build -d`
 
 No backend on the first cut — JSON is the source of truth.
 
-Season themes follow the calendar. From December 1 through January 6 the board uses Christmas. The Season button can keep Auto, force Christmas, or return to Classic.
+Season themes follow the calendar. Auto uses the Sunday-to-Saturday week of each holiday, otherwise the current season: New Year, Valentine, St. Patrick, Easter, July 4, Halloween, Thanksgiving, Christmas, plus spring, summer, autumn, and winter. The Season menu can keep Auto, force a season or holiday, or return to Classic. Each holiday and season has its own moving trim and particles. New Year is fireworks. July 4 adds fireworks, stars, and waving flags. Easter has hopping bunnies. Halloween has bats and pumpkins. Snow falls for winter and Christmas.
+
+Use the plus button on Projects or Goals to post an item with a complete-by date and checklist. The card shows a live countdown, and checking tasks updates progress. Posted items stay in that browser. Catalog projects and goals in `site/catalog.json` can include `due` and `tasks`.
 
 ## Deploy (prd-apps)
 

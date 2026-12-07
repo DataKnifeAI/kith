@@ -1,4 +1,4 @@
-const CACHE = "nojutsu-v7";
+const CACHE = "nojutsu-v15";
 const ASSETS = [
   "/",
   "/index.html",
@@ -9,6 +9,8 @@ const ASSETS = [
   "/members.json",
   "/manifest.webmanifest",
   "/assets/icons/nojutsu-favicon.svg",
+  "/assets/cursor-arrow.svg",
+  "/assets/cursor-pointer.svg",
   "/assets/nojutsu-hero.jpg",
 ];
 

@@ -12,8 +12,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icons/nojutsu-favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icons/nojutsu-pwa-192.png" />
-  <script src="theme.js?v=2"></script>
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <script src="theme.js?v=5"></script>
+  <link rel="stylesheet" href="styles.css?v=16" />
   <meta property="og:image" content="assets/nojutsu-hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,25 +24,37 @@
   <div class="halftone" aria-hidden="true"></div>
   <div class="speedlines" aria-hidden="true"></div>
   <div class="season-decor" aria-hidden="true">
-    <div class="garland"></div>
-    <div class="snow"></div>
+    <div class="snow" id="snow"></div>
+    <div class="holiday-fx" id="holiday-fx"></div>
   </div>
 
   <header class="top">
-    <a class="brand" href="#top">
-      <p class="brand-name">Nojutsu</p>
-      <p class="brand-tag">household talk board</p>
-    </a>
-    <div class="top-meta">
-      <nav class="tabs" aria-label="Sections">
-        <a class="tab" href="#section-projects">Projects</a>
-        <a class="tab" href="#section-goals">Goals</a>
-        <a class="tab" href="#section-tools">Tools</a>
-        <a class="tab" href="#section-people">People</a>
-      </nav>
-      <a class="dockfire-link" href="https://dockfire.dataknife.net/" rel="noopener" title="Sister site — services &amp; health">Services</a>
-      <button type="button" id="season-toggle" class="ghost-btn" aria-label="Season theme">Season</button>
-      <button type="button" id="theme-toggle" class="ghost-btn" aria-label="Theme">Theme</button>
+    <div class="lights" aria-hidden="true">
+      <svg class="light-sag" viewBox="0 0 1200 64" preserveAspectRatio="none">
+        <path d="M0 10 C 50 10, 70 42, 120 42 S 190 10, 240 10 S 310 42, 360 42 S 430 10, 480 10 S 550 42, 600 42 S 670 10, 720 10 S 790 42, 840 42 S 910 10, 960 10 S 1030 42, 1080 42 S 1150 10, 1200 10" fill="none" stroke="#120c08" stroke-width="4" />
+      </svg>
+      <ol class="light-bulbs">
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+        <li></li><li></li><li></li><li></li><li></li><li></li>
+      </ol>
+    </div>
+    <div class="holiday-trim" id="holiday-trim" aria-hidden="true"></div>
+    <div class="top-row">
+      <a class="brand" href="#top">
+        <p class="brand-name">Nojutsu</p>
+        <p class="brand-tag">household talk board</p>
+      </a>
+      <div class="top-meta">
+        <nav class="tabs" aria-label="Sections">
+          <a class="tab" href="#section-projects">Projects</a>
+          <a class="tab" href="#section-goals">Goals</a>
+          <a class="tab" href="#section-tools">Tools</a>
+        </nav>
+        <a class="dockfire-link" href="https://dockfire.dataknife.net/" rel="noopener" title="Sister site — services &amp; health">Services</a>
+        <select id="season-toggle" class="ghost-btn season-select" aria-label="Season theme"></select>
+        <button type="button" id="theme-toggle" class="ghost-btn" aria-label="Theme">Theme</button>
+      </div>
     </div>
   </header>
 
@@ -66,20 +78,47 @@
     <section class="paths" id="paths" aria-label="Jump in"></section>
 
     <section class="board" id="board" aria-live="polite"></section>
-
-    <section class="people" id="section-people" aria-label="People">
-      <div class="section-head">
-        <h2>People</h2>
-        <p class="section-sub">Who can own or share items on this board.</p>
-      </div>
-      <div class="people-grid" id="people-grid"></div>
-    </section>
   </main>
 
+  <dialog class="post-dialog" id="post-dialog">
+    <form class="goal-form" id="post-form" method="dialog">
+      <div class="dialog-top">
+        <h3 id="post-title">Post</h3>
+        <button type="button" class="ghost-btn" id="post-close" aria-label="Close">Close</button>
+      </div>
+      <p id="post-copy">Give it a finish date and a checklist.</p>
+      <input type="hidden" name="kind" id="post-kind" value="goals" />
+      <div class="goal-fields">
+        <label><span id="post-name-label">Name</span>
+          <input name="name" type="text" maxlength="80" required />
+        </label>
+        <label>Complete by
+          <input name="due" type="date" required />
+        </label>
+      </div>
+      <label>Details
+        <textarea name="blurb" maxlength="240"></textarea>
+      </label>
+      <label>Owner
+        <select name="owner" id="post-owner"></select>
+      </label>
+      <div>
+        <p class="section-sub">Checklist</p>
+        <div class="goal-task-rows" id="goal-task-rows"></div>
+        <div class="goal-actions">
+          <button type="button" class="ghost-btn" id="add-task-row">Add task</button>
+        </div>
+      </div>
+      <div class="goal-actions">
+        <button type="submit" class="btn primary" id="post-submit">Post</button>
+      </div>
+    </form>
+  </dialog>
+
   <footer class="foot">
-    <p>Main household site · services live on <a href="https://dockfire.dataknife.net/">DockFire</a> · DataKnifeAI · edit <code>site/catalog.json</code></p>
+    <p>Main household site · services live on <a href="https://dockfire.dataknife.net/">DockFire</a> · DataKnifeAI · posted projects and goals stay on this browser</p>
   </footer>
 
-  <script src="app.js?v=4" defer></script>
+  <script src="app.js?v=10" defer></script>
 </body>
 </html>
