@@ -113,6 +113,8 @@ deploy:
         --overwrite
       kubectl -n "$NAMESPACE" rollout status deployment/nojutsu --timeout=180s
       kubectl -n "$NAMESPACE" get deployment/nojutsu -o jsonpath='{.spec.template.spec.containers[0].image}{"\n"}'
+      # Group SSL_CERT_FILE is for Harbor, not the public site certificate.
+      unset SSL_CERT_FILE
       for _ in 1 2 3 4 5 6 7 8 9 10; do
         if curl -fsS "https://nojutsu.dataknife.net/healthz" | grep -qx ok; then
           echo "Live health check passed"
