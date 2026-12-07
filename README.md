@@ -17,7 +17,8 @@
 ## Status
 
 Internal site: <https://nojutsu.dataknife.net/>  
-GitHub: <https://github.com/DataKnifeAI/nojutsu>
+GitHub: <https://github.com/DataKnifeAI/nojutsu>  
+GitLab mirror: <https://gitlab.com/dk-raas/dkai/nojutsu>
 
 - **Catalog** — `site/catalog.json` (projects, goals, tools)
 - **People** — `site/members.json` (who can own or share items)
