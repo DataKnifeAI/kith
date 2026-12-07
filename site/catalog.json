@@ -1,5 +1,5 @@
 {
-  "welcome": "What the household is making, aiming for, and sharing — not the service board.",
+  "welcome": "The household home center — projects, goals, and shared tools. Services and health live on DockFire.",
   "paths": [
     {
       "id": "projects",
@@ -14,10 +14,10 @@
       "target": "#section-goals"
     },
     {
-      "id": "tools",
-      "title": "Tools",
-      "body": "How-tos and helpers worth keeping.",
-      "target": "#section-tools"
+      "id": "services",
+      "title": "Services",
+      "body": "Sister site — DockFire for health and admin jump-ins.",
+      "target": "https://dockfire.dataknife.net/"
     }
   ],
   "sections": [
@@ -29,7 +29,7 @@
         {
           "id": "kith-itself",
           "name": "Kith",
-          "blurb": "This board — family projects, goals, and tools beside DockFire.",
+          "blurb": "This site — the household home center for projects, goals, and shared tools.",
           "status": "active",
           "owners": ["ops", "household"],
           "tags": ["home", "web"],
@@ -73,12 +73,12 @@
         {
           "id": "dockfire",
           "name": "DockFire",
-          "blurb": "Home and homelab services, health, and jump-in links.",
+          "blurb": "Sister site — home and homelab services, health, and admin jump-ins.",
           "status": "live",
           "owners": ["ops"],
-          "tags": ["lab", "home"],
+          "tags": ["services", "lab"],
           "url": "https://dockfire.dataknife.net/",
-          "linkLabel": "Open DockFire"
+          "linkLabel": "Open services"
         }
       ]
     }

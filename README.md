@@ -1,17 +1,18 @@
 # Kith
 
-![Kith — the family home center beside DockFire](docs/assets/kith-hero.svg)
+![Kith — the household home center](docs/assets/kith-hero.svg)
 
-**Kith** — household-made content in one place: personal projects, goals, tools, and shared boards.
+**Kith** is the main household site — personal projects, goals, tools, and shared boards for the family.
 
-[DockFire](https://github.com/DataKnifeAI/dockfire) is the ops launcher (services + health). **Kith** is the living-room side: what the family is building, aiming for, and using.
+[DockFire](https://github.com/DataKnifeAI/dockfire) is the sister site for services and health (homelab launcher, reachability, admin jump-ins). Kith stays people-first; DockFire stays ops-first.
 
 ## Goals
 
+- **Be the front door** — The household’s primary home center
 - **Know what people are making** — Projects with owners, status, and links
-- **Keep aims visible** — Goals the household can see and nudge
+- **Keep aims visible** — Goals the family can see and nudge
 - **Share the toolkit** — Family tools and how-tos without hunting chat history
-- **Sit beside DockFire** — Deep-link from the service board; not a second health dashboard
+- **Hand off services** — Link out to DockFire when someone needs health or admin surfaces
 
 ## Status
 
@@ -25,7 +26,7 @@ Scaffold / first cut.
 
 | Project | Role |
 |---------|------|
-| [dockfire](https://github.com/DataKnifeAI/dockfire) | Home & homelab services / health launcher |
+| [dockfire](https://github.com/DataKnifeAI/dockfire) | Sister site — home & homelab services / health |
 | [pulseblade](https://github.com/DataKnifeAI/pulseblade) | Agent-first infra monitor |
 
 ## Run locally

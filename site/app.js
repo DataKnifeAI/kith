@@ -34,13 +34,15 @@
 
   function renderPaths(list = []) {
     paths.innerHTML = list
-      .map(
-        (path) => `
-      <a class="path" href="${esc(path.target)}">
+      .map((path) => {
+        const external = String(path.target || "").startsWith("http");
+        const rel = external ? ' rel="noopener" target="_blank"' : "";
+        return `
+      <a class="path" href="${esc(path.target)}"${rel}>
         <h3>${esc(path.title)}</h3>
         <p>${esc(path.body)}</p>
-      </a>`
-      )
+      </a>`;
+      })
       .join("");
   }
 

@@ -1,7 +1,7 @@
 {
   "name": "Kith",
   "short_name": "Kith",
-  "description": "Family home center — projects, goals, and tools beside DockFire.",
+  "description": "Household home center — projects, goals, and tools. DockFire is the sister services site.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1a2420",
