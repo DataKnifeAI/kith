@@ -50,13 +50,18 @@ No backend on the first cut — JSON is the source of truth.
 
 ## Deploy (prd-apps)
 
+Pushes to `main` mirror to GitLab. GitLab CI then builds `harbor.dataknife.net/library/nojutsu`, applies `deploy/k8s/prod/nojutsu.yaml`, and rolls the `nojutsu` deployment.
+
+Manual fallback:
+
 ```bash
 TAG=$(git rev-parse --short HEAD)
 docker build -t harbor.dataknife.net/library/nojutsu:$TAG -t harbor.dataknife.net/library/nojutsu:latest .
 docker push harbor.dataknife.net/library/nojutsu:$TAG
 docker push harbor.dataknife.net/library/nojutsu:latest
 kubectl apply -f deploy/k8s/prod/nojutsu.yaml
-kubectl -n nojutsu rollout restart deploy/nojutsu
+kubectl -n nojutsu set image deployment/nojutsu web=harbor.dataknife.net/library/nojutsu:$TAG
+kubectl -n nojutsu rollout status deployment/nojutsu
 ```
 
 Copy `harbor-registry-secret` into the `nojutsu` namespace before the first pull.
