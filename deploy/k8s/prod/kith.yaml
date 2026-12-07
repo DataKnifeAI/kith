@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: kith
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kith
+  namespace: kith
+  labels:
+    app: kith
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kith
+  template:
+    metadata:
+      labels:
+        app: kith
+    spec:
+      containers:
+        - name: kith
+          image: harbor.dataknife.net/library/kith:latest
+          ports:
+            - containerPort: 8080
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 25m
+              memory: 32Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kith
+  namespace: kith
+spec:
+  selector:
+    app: kith
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

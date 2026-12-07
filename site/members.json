@@ -1,0 +1,16 @@
+{
+  "household": "Chapman",
+  "blurb": "Kith and kin — what we make, aim for, and share at home.",
+  "members": [
+    {
+      "id": "household",
+      "name": "Household",
+      "blurb": "Shared by everyone under this roof."
+    },
+    {
+      "id": "ops",
+      "name": "Ops",
+      "blurb": "Lab, infra, and the DockFire side of the house."
+    }
+  ]
+}

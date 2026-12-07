@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="system">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kith — family home center</title>
+  <meta name="description" content="Kith is the household board beside DockFire — projects, goals, and tools the family makes and shares." />
+  <meta name="theme-color" content="#c4a35a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Kith" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icons/kith-favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/kith-pwa-192.png" />
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("kith-theme") || "system";
+        if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "system";
+        document.documentElement.setAttribute("data-theme", mode);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=1" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#top">
+      <p class="brand-name">Kith</p>
+      <p class="brand-tag">family home center</p>
+    </a>
+    <div class="top-meta">
+      <nav class="tabs" aria-label="Sections">
+        <a class="tab" href="#section-projects">Projects</a>
+        <a class="tab" href="#section-goals">Goals</a>
+        <a class="tab" href="#section-tools">Tools</a>
+        <a class="tab" href="#section-people">People</a>
+      </nav>
+      <a class="dockfire-link" href="https://dockfire.dataknife.net/" rel="noopener">DockFire</a>
+      <button type="button" id="theme-toggle" class="ghost-btn" aria-label="Theme">Theme</button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Welcome">
+      <p class="hero-kicker" id="hero-household">Household</p>
+      <h1 class="hero-title">Kith</h1>
+      <p class="hero-sub" id="hero-welcome">What we make, aim for, and share — beside the service board.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#section-projects">Browse projects</a>
+        <a class="btn ghost" href="#section-goals">See goals</a>
+      </div>
+    </section>
+
+    <section class="paths" id="paths" aria-label="Jump in"></section>
+
+    <section class="board" id="board" aria-live="polite"></section>
+
+    <section class="people" id="section-people" aria-label="People">
+      <div class="section-head">
+        <h2>People</h2>
+        <p class="section-sub">Who can own or share items on this board.</p>
+      </div>
+      <div class="people-grid" id="people-grid"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Kith sits beside <a href="https://dockfire.dataknife.net/">DockFire</a> · DataKnifeAI · edit <code>site/catalog.json</code></p>
+  </footer>
+
+  <script src="app.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+{
+  "welcome": "What the household is making, aiming for, and sharing — not the service board.",
+  "paths": [
+    {
+      "id": "projects",
+      "title": "Projects",
+      "body": "Personal and shared builds in motion.",
+      "target": "#section-projects"
+    },
+    {
+      "id": "goals",
+      "title": "Goals",
+      "body": "Aims the family can see and nudge.",
+      "target": "#section-goals"
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "body": "How-tos and helpers worth keeping.",
+      "target": "#section-tools"
+    }
+  ],
+  "sections": [
+    {
+      "id": "projects",
+      "title": "Projects",
+      "subtitle": "Things people are building — garage, lab, creative, or otherwise.",
+      "items": [
+        {
+          "id": "kith-itself",
+          "name": "Kith",
+          "blurb": "This board — family projects, goals, and tools beside DockFire.",
+          "status": "active",
+          "owners": ["ops", "household"],
+          "tags": ["home", "web"],
+          "url": "#section-projects",
+          "linkLabel": "You are here"
+        },
+        {
+          "id": "example-garden",
+          "name": "Raised beds",
+          "blurb": "Example seed item — replace with a real household project.",
+          "status": "planned",
+          "owners": ["household"],
+          "tags": ["yard"],
+          "url": "",
+          "linkLabel": ""
+        }
+      ]
+    },
+    {
+      "id": "goals",
+      "title": "Goals",
+      "subtitle": "Visible aims — not a chore app, just what we are steering toward.",
+      "items": [
+        {
+          "id": "example-media-shelf",
+          "name": "Finish the media shelf",
+          "blurb": "Example goal — swap for something the family actually cares about.",
+          "status": "active",
+          "owners": ["household"],
+          "tags": ["home"],
+          "url": "",
+          "linkLabel": ""
+        }
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Tools",
+      "subtitle": "Helpers and how-tos worth keeping out of chat scrollback.",
+      "items": [
+        {
+          "id": "dockfire",
+          "name": "DockFire",
+          "blurb": "Home and homelab services, health, and jump-in links.",
+          "status": "live",
+          "owners": ["ops"],
+          "tags": ["lab", "home"],
+          "url": "https://dockfire.dataknife.net/",
+          "linkLabel": "Open DockFire"
+        }
+      ]
+    }
+  ]
+}

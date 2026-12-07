@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" fill="none" role="img" aria-label="Kith">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#121816"/>
+      <stop offset="100%" stop-color="#1a2420"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="420" fill="url(#bg)"/>
+  <circle cx="980" cy="80" r="160" fill="#c4a35a" fill-opacity="0.16"/>
+  <circle cx="180" cy="320" r="140" fill="#6f9e82" fill-opacity="0.14"/>
+  <text x="72" y="180" font-family="Syne, Avenir Next, sans-serif" font-size="120" font-weight="800" fill="#eef3ef">Kith</text>
+  <text x="78" y="240" font-family="Outfit, Segoe UI, sans-serif" font-size="28" fill="#9aaba0">family home center beside DockFire</text>
+</svg>
