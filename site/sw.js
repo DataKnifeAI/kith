@@ -1,4 +1,4 @@
-const CACHE = "kith-v1";
+const CACHE = "kith-v2";
 const ASSETS = [
   "/",
   "/index.html",
@@ -8,6 +8,7 @@ const ASSETS = [
   "/members.json",
   "/manifest.webmanifest",
   "/assets/icons/kith-favicon.svg",
+  "/assets/kith-hero.jpg",
 ];
 
 self.addEventListener("install", (event) => {

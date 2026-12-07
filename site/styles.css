@@ -222,11 +222,31 @@ main {
 
 .hero {
   min-height: min(68vh, 620px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 2rem;
+  align-items: center;
   padding: 2rem 0 3rem;
   animation: rise 0.7s ease-out both;
+}
+
+.hero-copy {
+  min-width: 0;
+}
+
+.hero-art {
+  margin: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+  background: #121816;
+}
+
+.hero-art img {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
 @keyframes rise {
@@ -457,5 +477,6 @@ main {
   .hero {
     min-height: auto;
     padding-top: 1.5rem;
+    grid-template-columns: 1fr;
   }
 }
