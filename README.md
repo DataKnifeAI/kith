@@ -1,6 +1,6 @@
 # Nojutsu
 
-![Nojutsu — anime household panel at dusk](docs/assets/nojutsu-hero.jpg)
+![Nojutsu household page](docs/assets/nojutsu-page.png)
 
 **Nojutsu** is the main household site — personal projects, goals, tools, and shared boards for the family.
 
