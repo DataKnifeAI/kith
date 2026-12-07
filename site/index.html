@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="system">
+<html lang="en" data-theme="system" data-season="default" data-season-choice="auto">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -12,18 +12,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" href="assets/icons/nojutsu-favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="assets/icons/nojutsu-pwa-192.png" />
-  <script>
-    (function () {
-      try {
-        var mode = localStorage.getItem("nojutsu-theme") || localStorage.getItem("kith-theme") || "system";
-        if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "system";
-        document.documentElement.setAttribute("data-theme", mode);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    })();
-  </script>
-  <link rel="stylesheet" href="styles.css?v=7" />
+  <script src="theme.js?v=2"></script>
+  <link rel="stylesheet" href="styles.css?v=8" />
   <meta property="og:image" content="assets/nojutsu-hero.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -33,6 +23,10 @@
   <div class="atmosphere" aria-hidden="true"></div>
   <div class="halftone" aria-hidden="true"></div>
   <div class="speedlines" aria-hidden="true"></div>
+  <div class="season-decor" aria-hidden="true">
+    <div class="garland"></div>
+    <div class="snow"></div>
+  </div>
 
   <header class="top">
     <a class="brand" href="#top">
@@ -47,6 +41,7 @@
         <a class="tab" href="#section-people">People</a>
       </nav>
       <a class="dockfire-link" href="https://dockfire.dataknife.net/" rel="noopener" title="Sister site — services &amp; health">Services</a>
+      <button type="button" id="season-toggle" class="ghost-btn" aria-label="Season theme">Season</button>
       <button type="button" id="theme-toggle" class="ghost-btn" aria-label="Theme">Theme</button>
     </div>
   </header>
@@ -64,7 +59,7 @@
       </div>
       <figure class="hero-art">
         <img src="assets/nojutsu-hero.jpg" alt="Anime comic panel of a household table, lantern, scroll, and hearth at dusk" width="1920" height="1080" />
-        <figcaption>Household arc</figcaption>
+        <figcaption id="hero-caption">Household arc</figcaption>
       </figure>
     </section>
 
@@ -85,6 +80,6 @@
     <p>Main household site · services live on <a href="https://dockfire.dataknife.net/">DockFire</a> · DataKnifeAI · edit <code>site/catalog.json</code></p>
   </footer>
 
-  <script src="app.js?v=3" defer></script>
+  <script src="app.js?v=4" defer></script>
 </body>
 </html>

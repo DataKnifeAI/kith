@@ -97,6 +97,92 @@ html[data-theme="light"] {
   }
 }
 
+html[data-season="christmas"] {
+  color-scheme: dark;
+  --bg0: #10241c;
+  --bg1: #173328;
+  --ink: #fff6e8;
+  --muted: #e7d7c4;
+  --paper: #fff6e8;
+  --copper: #e23b45;
+  --copper-deep: #b4232c;
+  --copper-soft: rgba(226, 59, 69, 0.2);
+  --moss: #3f9a62;
+  --moss-soft: rgba(63, 154, 98, 0.2);
+  --panel: #1b3a2c;
+  --panel-solid: #1b3a2c;
+  --field-bg: #12281e;
+  --primary-ink: #fff6e8;
+  --bubble: #fff6e8;
+  --bubble-ink: #1a120c;
+  --atmosphere-1: rgba(226, 59, 69, 0.2);
+  --atmosphere-2: rgba(63, 154, 98, 0.22);
+  --atmosphere-base: #0c1c16;
+  --status-active: #8fdfb0;
+  --status-planned: #f0c36a;
+  --status-live: #9ad7ea;
+  --status-paused: #e7d7c4;
+  --status-done: #c9d7c8;
+}
+
+html[data-season="christmas"][data-theme="light"] {
+  color-scheme: light;
+  --bg0: #f7efe4;
+  --bg1: #fffaf3;
+  --ink: #1a120c;
+  --muted: #5a4638;
+  --paper: #fffaf3;
+  --copper: #b4232c;
+  --copper-deep: #8c1b22;
+  --copper-soft: rgba(180, 35, 44, 0.12);
+  --moss: #1f6b45;
+  --moss-soft: rgba(31, 107, 69, 0.12);
+  --panel: #fffaf3;
+  --panel-solid: #fffaf3;
+  --field-bg: #f3e4d2;
+  --primary-ink: #fffaf3;
+  --bubble: #fffaf3;
+  --bubble-ink: #1a120c;
+  --atmosphere-1: rgba(180, 35, 44, 0.12);
+  --atmosphere-2: rgba(31, 107, 69, 0.12);
+  --atmosphere-base: #f3e6d4;
+  --status-active: #1f6b45;
+  --status-planned: #b4232c;
+  --status-live: #1f5f78;
+  --status-paused: #5a4638;
+  --status-done: #6a5a4c;
+}
+
+@media (prefers-color-scheme: light) {
+  html[data-season="christmas"][data-theme="system"] {
+    color-scheme: light;
+    --bg0: #f7efe4;
+    --bg1: #fffaf3;
+    --ink: #1a120c;
+    --muted: #5a4638;
+    --paper: #fffaf3;
+    --copper: #b4232c;
+    --copper-deep: #8c1b22;
+    --copper-soft: rgba(180, 35, 44, 0.12);
+    --moss: #1f6b45;
+    --moss-soft: rgba(31, 107, 69, 0.12);
+    --panel: #fffaf3;
+    --panel-solid: #fffaf3;
+    --field-bg: #f3e4d2;
+    --primary-ink: #fffaf3;
+    --bubble: #fffaf3;
+    --bubble-ink: #1a120c;
+    --atmosphere-1: rgba(180, 35, 44, 0.12);
+    --atmosphere-2: rgba(31, 107, 69, 0.12);
+    --atmosphere-base: #f3e6d4;
+    --status-active: #1f6b45;
+    --status-planned: #b4232c;
+    --status-live: #1f5f78;
+    --status-paused: #5a4638;
+    --status-done: #6a5a4c;
+  }
+}
+
 *,
 *::before,
 *::after {
@@ -150,6 +236,69 @@ body {
     repeating-linear-gradient(115deg, transparent 0 18px, var(--ink) 18px 20px),
     repeating-linear-gradient(65deg, transparent 0 28px, var(--ink) 28px 29px);
   mask-image: linear-gradient(180deg, #000 0%, transparent 42%);
+}
+
+.season-decor {
+  display: none;
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+html[data-season="christmas"] .season-decor {
+  display: block;
+}
+
+html[data-season="christmas"] .speedlines {
+  opacity: 0.06;
+}
+
+.garland {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background:
+    radial-gradient(circle at 12px 10px, #e23b45 0 6px, transparent 7px),
+    radial-gradient(circle at 36px 10px, #f0c36a 0 5px, transparent 6px),
+    radial-gradient(circle at 60px 10px, #3f9a62 0 6px, transparent 7px);
+  background-size: 72px 18px;
+  border-bottom: 3px solid var(--outline);
+}
+
+.snow {
+  position: absolute;
+  inset: 0;
+  opacity: 0.7;
+  background-image:
+    radial-gradient(circle, #fff 1.4px, transparent 1.8px),
+    radial-gradient(circle, #fff 1px, transparent 1.4px);
+  background-size: 46px 46px, 28px 28px;
+  background-position: 0 0, 14px 18px;
+  animation: snowfall 14s linear infinite;
+}
+
+@keyframes snowfall {
+  from { background-position: 0 0, 14px 18px; }
+  to { background-position: 0 180px, 14px 220px; }
+}
+
+html[data-season="christmas"] .hero-kicker,
+html[data-season="christmas"] .btn.primary {
+  background: var(--copper);
+  color: var(--primary-ink);
+}
+
+html[data-season="christmas"] .hero-title {
+  text-shadow:
+    4px 4px 0 var(--outline),
+    8px 8px 0 #f0c36a;
+}
+
+html[data-season="christmas"] .dockfire-link {
+  background: var(--moss);
 }
 
 @keyframes drift {
@@ -625,7 +774,8 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .atmosphere,
   .hero,
-  .board-section {
+  .board-section,
+  .snow {
     animation: none;
   }
 }

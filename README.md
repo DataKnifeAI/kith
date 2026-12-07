@@ -48,6 +48,8 @@ Or: `docker compose up --build -d`
 
 No backend on the first cut — JSON is the source of truth.
 
+Season themes follow the calendar. From December 1 through January 6 the board uses Christmas. The Season button can keep Auto, force Christmas, or return to Classic.
+
 ## Deploy (prd-apps)
 
 Pushes to `main` mirror to GitLab. GitLab CI then builds `harbor.dataknife.net/library/nojutsu`, applies `deploy/k8s/prod/nojutsu.yaml`, and rolls the `nojutsu` deployment.

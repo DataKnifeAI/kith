@@ -8,6 +8,8 @@
   const heroWelcome = document.getElementById("hero-welcome");
   const heroHousehold = document.getElementById("hero-household");
   const themeToggle = document.getElementById("theme-toggle");
+  const seasonToggle = document.getElementById("season-toggle");
+  const heroCaption = document.getElementById("hero-caption");
 
   const memberNames = new Map();
 
@@ -99,16 +101,37 @@
       .join("");
   }
 
-  function cycleTheme() {
-    const order = ["system", "light", "dark"];
-    const current = document.documentElement.getAttribute("data-theme") || "system";
-    const next = order[(order.indexOf(current) + 1) % order.length];
-    document.documentElement.setAttribute("data-theme", next);
-    try {
-      localStorage.setItem("nojutsu-theme", next);
-    } catch (_) {
-      /* ignore */
+  function labelControls(state) {
+    const modeLabel = { system: "System", light: "Light", dark: "Dark" };
+    const seasonLabel = {
+      auto: state.season === "christmas" ? "Auto · Christmas" : "Auto",
+      christmas: "Christmas",
+      default: "Classic",
+    };
+    if (themeToggle) {
+      themeToggle.textContent = modeLabel[state.mode] || "Theme";
+      themeToggle.setAttribute("aria-label", `Theme: ${modeLabel[state.mode] || state.mode}`);
     }
+    if (seasonToggle) {
+      seasonToggle.textContent = seasonLabel[state.choice] || "Season";
+      seasonToggle.setAttribute(
+        "aria-label",
+        `Season theme: ${seasonLabel[state.choice] || state.choice}`
+      );
+    }
+    if (heroCaption) {
+      heroCaption.textContent = state.season === "christmas" ? "Winter arc" : "Household arc";
+    }
+  }
+
+  function cycleTheme() {
+    const state = window.NojutsuTheme?.cycleMode() || { mode: "system", choice: "auto", season: "default" };
+    labelControls(state);
+  }
+
+  function cycleSeason() {
+    const state = window.NojutsuTheme?.cycleSeason() || { mode: "system", choice: "auto", season: "default" };
+    labelControls(state);
   }
 
   async function boot() {
@@ -134,6 +157,8 @@
   }
 
   themeToggle?.addEventListener("click", cycleTheme);
+  seasonToggle?.addEventListener("click", cycleSeason);
+  labelControls(window.NojutsuTheme?.apply() || { mode: "system", choice: "auto", season: "default" });
 
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", () => {

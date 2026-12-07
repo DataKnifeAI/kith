@@ -1,8 +1,9 @@
-const CACHE = "nojutsu-v5";
+const CACHE = "nojutsu-v7";
 const ASSETS = [
   "/",
   "/index.html",
   "/styles.css",
+  "/theme.js",
   "/app.js",
   "/catalog.json",
   "/members.json",
